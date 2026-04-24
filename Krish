@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>KRISH THAKUR // CYBER ELITE</title>
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c0f;
+      font-family: 'Courier New', 'Fira Code', monospace;
+      color: #00ff99;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Matrix Rain Effect */
+    .matrix-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    /* Main Container */
+    .cyber-container {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(10, 12, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      border: 1px solid rgba(0, 255, 153, 0.3);
+      box-shadow: 0 0 30px rgba(0, 255, 153, 0.1);
+      padding: 2rem;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    /* Typing Header */
+    .glitch {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #00ff99;
+      text-shadow: 0 0 5px #00ff99, 0 0 10px #00ff99;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      position: relative;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { text-shadow: 0 0 5px #00ff99, 0 0 10px #00ff99; }
+      95% { text-shadow: 0 0 2px #00ff99; }
+      96% { text-shadow: -2px 0 red, 2px 0 blue; }
+    }
+
+    .sub {
+      font-size: 0.8rem;
+      color: #a0f0c0;
+      border-left: 2px solid #00ff99;
+      padding-left: 12px;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    /* Profile Card */
+    .profile-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .avatar-section {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(135deg, #00ff99, #0066ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem auto;
+      box-shadow: 0 0 20px #00ff99;
+    }
+
+    .avatar i {
+      font-size: 4rem;
+      color: #0a0c0f;
+    }
+
+    .info-card {
+      flex: 2;
+      background: rgba(0, 255, 153, 0.05);
+      border-radius: 20px;
+      padding: 1.2rem;
+      border: 1px solid rgba(0, 255, 153, 0.3);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(0, 255, 153, 0.3);
+      padding-bottom: 8px;
+    }
+
+    .info-label {
+      width: 110px;
+      font-weight: bold;
+      color: #00ff99;
+    }
+
+    .info-value {
+      flex: 1;
+      color: #ccffdd;
+    }
+
+    /* Skill Matrix */
+    .skills-section {
+      margin: 2rem 0;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid #00ff99;
+      padding-left: 12px;
+      text-transform: uppercase;
+    }
+
+    .skill-item {
+      margin-bottom: 1rem;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+    }
+
+    .skill-bar {
+      height: 10px;
+      background: #1a2a22;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ff99, #00cc77);
+      width: 0%;
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    /* Terminal Line */
+    .terminal-line {
+      background: #0f1510;
+      padding: 1rem;
+      border-radius: 16px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+      border: 1px solid #2a3a2a;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .prompt {
+      color: #00ff99;
+    }
+
+    .cmd {
+      color: #ffffaa;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      background: rgba(0, 255, 153, 0.1);
+      border: 1px solid #00ff99;
+      padding: 8px 18px;
+      border-radius: 40px;
+      color: #00ff99;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-btn:hover {
+      background: #00ff99;
+      color: #0a0c0f;
+      box-shadow: 0 0 12px #00ff99;
+    }
+
+    /* Footer / Status */
+    .status-badge {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: #55aa77;
+      border-top: 1px dashed #1e3a2a;
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 650px) {
+      .cyber-container {
+        padding: 1.2rem;
+      }
+      .glitch {
+        font-size: 1.6rem;
+      }
+      .info-label {
+        width: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas" class="matrix-bg"></canvas>
+
+<div class="cyber-container">
+  <div class="glitch">✦ KRISH THAKUR  // CYBER ELITE ✦</div>
+  <div class="sub">⚡ NEXT GENERATION OFFLINE // TAP TO INITIALIZE ⚡</div>
+
+  <div class="profile-grid">
+    <div class="avatar-section">
+      <div class="avatar">
+        <i class="fas fa-user-secret"></i>
+      </div>
+      <div class="status-badge" style="margin-top: 10px; border: none;">🎯 IDENTITY VERIFIED</div>
+    </div>
+    <div class="info-card">
+      <div class="info-row">
+        <div class="info-label">🆔 Name</div>
+        <div class="info-value">KRISH</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">📅 Age</div>
+        <div class="info-value">17</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">⚙️ Discipline</div>
+        <div class="info-value">Exploit Dev / OSINT / Reverse Eng</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">🎯 Objective</div>
+        <div class="info-value">Cybersecurity Mastery</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">📡 Status</div>
+        <div class="info-value">Active — Level: <span style="color:#ffcc00;">LEGEND</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-section">
+    <div class="section-title"><i class="fas fa-chart-line"></i> SKILL MATRIX</div>
+    <div class="skill-item">
+      <div class="skill-header"><span>🐍 PYTHON / EXPLOIT</span><span>92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>🌐 HTML / CSS / JS</span><span>88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>⚙️ C / C++</span><span>79%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 79%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>🛡️ NETWORK SECURITY</span><span>74%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 74%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>🤖 TELEGRAM BOT DEV</span><span>85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+    </div>
+  </div>
+
+  <div class="terminal-line">
+    <span class="prompt">KRISH@SYSTEM :~</span><span class="cmd"> $ matrix --status</span><br>
+    > [ OK ] Identity verified.<br>
+    > [ OK ] Active session: <span style="color:#00ff99;">LEGEND</span><br>
+    > [ INFO ] Telegram Bot Dev Status: <span style="color:#00ff99;">ACTIVE 🔥</span><br>
+    > Ready for next generation offensive security.
+  </div>
+
+  <!-- Updated Social Links: Telegram -> DM @OWNEROFERA, GitHub -> profile, Contact -> WhatsApp -->
+  <div class="social-links">
+    <a href="https://t.me/OWNEROFERA" class="social-btn" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-telegram"></i> Telegram
+    </a>
+    <a href="https://github.com/krishufxx-star?tab=repositories" class="social-btn" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+    <a href="https://wa.me/22224704747" class="social-btn" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-whatsapp"></i> Contact
+    </a>
+  </div>
+  <div class="status-badge">
+    🔐 BACKGROUND AUDIO // ACTIVE LOOP TS | KRISH CYBER ELITE © 2026
+  </div>
+</div>
+
+<script>
+  // Matrix Rain Effect (unchanged)
+  const canvas = document.getElementById('matrixCanvas');
+  if (canvas) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+    for (let i = 0; i < columns; i++) drops[i] = 1;
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(10, 12, 15, 0.04)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#0f0";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 50);
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  }
+</script>
+</body>
+</html>
